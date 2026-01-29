@@ -1,0 +1,28 @@
+a {
+  text-decoration: none;
+  color: #42b883;
+}
+li {
+  line-height: 1.5em;
+  margin-bottom: 20px;
+}
+.author,
+.date {
+  font-weight: bold;
+}
+.status {
+  color: #42b883;
+  font-style: italic;
+}
+button {
+  margin-right: 10px;
+  padding: 8px 16px;
+  background-color: #42b883;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #3aa876;
+}

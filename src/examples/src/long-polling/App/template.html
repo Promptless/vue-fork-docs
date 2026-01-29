@@ -1,0 +1,19 @@
+<h1>Long Polling Example</h1>
+<p>
+  <button @click="togglePolling">
+    {{ isPolling ? 'Stop Polling' : 'Start Polling' }}
+  </button>
+  <span v-if="lastUpdated"> Last updated: {{ lastUpdated }}</span>
+</p>
+<p v-if="isPolling" class="status">Polling every 3 seconds...</p>
+<ul v-if="commits.length > 0">
+  <li v-for="{ html_url, sha, author, commit } in commits" :key="sha">
+    <a :href="html_url" target="_blank" class="commit">{{ sha.slice(0, 7) }}</a>
+    - <span class="message">{{ truncate(commit.message) }}</span><br>
+    by <span class="author">
+      <a :href="author.html_url" target="_blank">{{ commit.author.name }}</a>
+    </span>
+    at <span class="date">{{ formatDate(commit.author.date) }}</span>
+  </li>
+</ul>
+<p v-else>{{ isPolling ? 'Loading...' : 'Click "Start Polling" to fetch data' }}</p>
